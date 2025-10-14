@@ -23,7 +23,8 @@ function generateDateReg() {
   //let today = new Date().toLocaleDateString("en-GB");
   let today = getAustralianTime();
   console.log("Date has been loaded " + today);
-  let current = new Date().toLocaleTimeString("en-GB");
+  //let current = new Date().toLocaleTimeString("en-GB");
+  let current = getAustralianTime();
   console.log("Time has been loaded " + current);
   document.getElementById("Reg").value = today;
   document.getElementById("RegTime").value = current;
@@ -37,3 +38,4 @@ function getAustralianTime() {
   Logger.log(australianTime); // Logs the current time in Australia/Sydney.
   return australianTime;
 }
+
