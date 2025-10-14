@@ -20,11 +20,20 @@ form.addEventListener("submit", (e) => {
 console.log("Script Loaded!");
 
 function generateDateReg() {
-  let today = new Date().toLocaleDateString("en-GB");
+  //let today = new Date().toLocaleDateString("en-GB");
+  let today = getAustralianTime();
   console.log("Date has been loaded " + today);
   let current = new Date().toLocaleTimeString("en-GB");
   console.log("Time has been loaded " + current);
   document.getElementById("Reg").value = today;
   document.getElementById("RegTime").value = current;
   return true;
+}
+
+function getAustralianTime() {
+  const timeZone = "Australia/Sydney";
+  const now = new Date();
+  const australianTime = Utilities.formatDate(now, timeZone, "yyyy-MM-dd HH:mm:ss");
+  Logger.log(australianTime); // Logs the current time in Australia/Sydney.
+  return australianTime;
 }
